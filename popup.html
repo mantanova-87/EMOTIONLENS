@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      width: 300px;
+      min-height: 350px;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #ffffff;
+    }
+    
+    .header {
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    
+    .header h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    
+    .content {
+      padding: 15px;
+    }
+    
+    .toggle-section {
+      margin-bottom: 20px;
+    }
+    
+    .toggle-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+    
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+    }
+    
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: .4s;
+      border-radius: 24px;
+    }
+    
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+    
+    input:checked + .slider {
+      background-color: #4a6fdc;
+    }
+    
+    input:checked + .slider:before {
+      transform: translateX(20px);
+    }
+    
+    .section-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #333;
+    }
+    
+    .emotion-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 15px;
+    }
+    
+    .emotion-chip {
+      padding: 4px 10px;
+      border-radius: 16px;
+      font-size: 12px;
+      border: 1px solid #ddd;
+      background-color: #f5f5f5;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .emotion-chip.active {
+      background-color: #4a6fdc;
+      color: white;
+      border-color: #4a6fdc;
+    }
+    
+    .sensitivity-section {
+      margin-bottom: 20px;
+    }
+    
+    .sensitivity-slider {
+      width: 100%;
+      margin: 10px 0;
+    }
+    
+    .sensitivity-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #666;
+    }
+    
+    .action-button {
+      width: 100%;
+      padding: 10px;
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    
+    .action-button:hover {
+      opacity: 0.9;
+    }
+    
+    .action-button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    
+    .status-message {
+      margin-top: 10px;
+      padding: 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      text-align: center;
+      display: none;
+    }
+    
+    .status-success {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    
+    .status-info {
+      background-color: #d1ecf1;
+      color: #0c5460;
+      border: 1px solid #bee5eb;
+    }
+    
+    .footer {
+      margin-top: 20px;
+      padding-top: 10px;
+      border-top: 1px solid #eee;
+      text-align: center;
+      font-size: 11px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h3>👁️ EmotionLens</h3>
+  </div>
+  
+  <div class="content">
+    <div class="toggle-section">
+      <div class="toggle-label">
+        <span>Enable on this page</span>
+        <label class="switch">
+          <input type="checkbox" id="enableToggle">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+    
+    <div class="emotion-filters-section">
+      <div class="section-title">Highlight Emotions</div>
+      <div class="emotion-filters">
+        <div class="emotion-chip active" data-emotion="positive">Positive</div>
+        <div class="emotion-chip active" data-emotion="negative">Negative</div>
+        <div class="emotion-chip" data-emotion="neutral">Neutral</div>
+        <div class="emotion-chip active" data-emotion="joy">Joy</div>
+        <div class="emotion-chip active" data-emotion="anger">Anger</div>
+        <div class="emotion-chip active" data-emotion="sadness">Sadness</div>
+        <div class="emotion-chip active" data-emotion="fear">Fear</div>
+        <div class="emotion-chip active" data-emotion="surprise">Surprise</div>
+      </div>
+    </div>
+    
+    <div class="sensitivity-section">
+      <div class="section-title">Detection Sensitivity</div>
+      <input type="range" class="sensitivity-slider" id="sensitivitySlider" min="1" max="10" value="5">
+      <div class="sensitivity-labels">
+        <span>Low</span>
+        <span>Medium</span>
+        <span>High</span>
+      </div>
+    </div>
+    
+    <button class="action-button" id="analyzeButton">Analyze Current Page</button>
+    
+    <div class="status-message" id="statusMessage"></div>
+    
+    <div class="footer">
+      Version 1.0.0 • Made for neurodiverse users
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
